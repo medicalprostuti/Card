@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রোগ্রেস কার্ড </title>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #f0f2f5;
+            color: #1b0b54;
+            padding: 4vw;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 90vw;
+            margin: 0 auto;
+            background: white;
+            padding: 4vw;
+            border-radius: 2vw;
+            box-shadow: 0 0 2vw rgba(0, 0, 0, 0.1);
+        }
+        h1,
+        h3,
+        h4,
+        p,
+        span,
+        input,
+        button {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        h1 {
+            text-align: center;
+            color: #1b0b54;
+            font-size: 6vw;
+            margin-bottom: 4vw;
+        }
+        h3 {
+            font-size: 5vw;
+            margin: 4vw 0 2vw;
+        }
+        h4 {
+            font-size: 4.5vw;
+        }
+        p,
+        span {
+            font-size: 4vw;
+        }
+        .input-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2vw;
+            flex-wrap: nowrap;
+            margin-bottom: 4vw;
+        }
+        input[type="text"] {
+            padding: 2vw;
+            font-size: 4vw;
+            width: 45vw;
+            border: 0.5vw solid #1b0b54;
+            border-radius: 1vw;
+        }
+        button {
+            padding: 2vw 4vw;
+            background: #1b0b54;
+            color: white;
+            border: none;
+            border-radius: 1vw;
+            cursor: pointer;
+            font-size: 4vw;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #3a2b7f;
+        }
+        .progress-circle {
+            position: relative;
+            width: 30vw;
+            height: 30vw;
+            margin: 4vw auto;
+        }
+        .small-progress-circle {
+            position: relative;
+            width: 16vw;
+            height: 16vw;
+            margin: 2vw;
+        }
+        .progress-circle svg,
+        .small-progress-circle svg {
+            transform: rotate(-90deg);
+            width: 100%;
+            height: 100%;
+        }
+        .progress-circle circle,
+        .small-progress-circle circle {
+            fill: none;
+            stroke-width: 8%;
+            transform-origin: center;
+            transform: scale(1);
+        }
+        .small-progress-circle circle {
+            stroke-width: 9.375%;
+        }
+        .progress-circle .bg,
+        .small-progress-circle .bg {
+            stroke: #e0e0e0;
+        }
+        .progress-circle .progress,
+        .small-progress-circle .progress {
+            stroke: #1b0b54;
+            transition: stroke-dashoffset 1s ease-in-out;
+        }
+        .progress-circle span,
+        .small-progress-circle span {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 5vw;
+            font-weight: 600;
+            color: #1b0b54;
+        }
+        .small-progress-circle span {
+            font-size: 3vw;
+        }
+        .progress-bar {
+            background: #e0e0e0;
+            border-radius: 1vw;
+            height: 4vw;
+            margin: 2vw 0;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            background: #1b0b54;
+            height: 100%;
+            width: 0;
+            transition: width 1s ease-in-out;
+        }
+        .exam-type-container {
+            display: flex;
+            flex-direction: column;
+            gap: 4vw;
+            margin: 2vw 0;
+        }
+        .exam-type-row {
+            display: flex;
+            justify-content: center;
+            gap: 4vw;
+            flex-wrap: nowrap;
+        }
+        .exam-type-item {
+            text-align: center;
+            width: 25vw;
+        }
+        .exam-type-item p {
+            font-weight: 700;
+            margin: 1vw 0;
+            font-size: 3vw;
+        }
+        .chart-button {
+            text-align: center;
+            margin: 4vw 0;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        .modal.show {
+            top: 0;
+            transition: top 0.3s ease-in-out;
+        }
+        .modal-content {
+            background: white;
+            margin: 5vw auto;
+            padding: 4vw;
+            border-radius: 2vw;
+            max-width: 90vw;
+            position: relative;
+            overflow-y: auto;
+            max-height: 90vh;
+        }
+        .modal-content::-webkit-scrollbar {
+            width: 2vw;
+        }
+        .modal-content::-webkit-scrollbar-track {
+            background: #f0f2f5;
+            border-radius: 1vw;
+        }
+        .modal-content::-webkit-scrollbar-thumb {
+            background: #1b0b54;
+            border-radius: 1vw;
+        }
+        .modal-content::-webkit-scrollbar-thumb:hover {
+            background: #3a2b7f;
+        }
+        .modal-content {
+            scrollbar-width: thin;
+            scrollbar-color: #1b0b54 #f0f2f5;
+        }
+        .close {
+            position: absolute;
+            top: 2vw;
+            right: 2vw;
+            font-size: 6vw;
+            color: #1b0b54;
+            cursor: pointer;
+        }
+        .exam-list h4 {
+            font-size: 4.5vw;
+            margin: 2vw 0;
+        }
+        .exam-list p {
+            font-size: 4vw;
+            margin: 2vw 0;
+        }
+        .advisory-section {
+            margin-top: 4vw;
+        }
+        .advisory {
+            background: #1b0b54;
+            color: white;
+            padding: 3vw;
+            border-radius: 2vw;
+            text-align: left; /* Changed from center to left */
+            font-weight: 700;
+            font-size: 4vw;
+        }
+        .subject-item p {
+            margin-bottom: 3vw;
+        }
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 8vw;
+            }
+            h3 {
+                font-size: 6vw;
+            }
+            h4 {
+                font-size: 5.5vw;
+            }
+            p,
+            span {
+                font-size: 5vw;
+            }
+            .input-section {
+                gap: 2vw;
+            }
+            input[type="text"] {
+                width: 55vw;
+                font-size: 5vw;
+                padding: 2.5vw;
+            }
+            button {
+                font-size: 5vw;
+                padding: 2.5vw 5vw;
+            }
+            .progress-circle {
+                width: 40vw;
+                height: 40vw;
+            }
+            .progress-circle span {
+                font-size: 6vw;
+            }
+            .small-progress-circle {
+                width: 16vw;
+                height: 16vw;
+            }
+            .small-progress-circle span {
+                font-size: 3.5vw;
+            }
+            .exam-type-item {
+                width: 28vw;
+            }
+            .exam-type-item p {
+                font-size: 3.5vw;
+            }
+            .progress-bar {
+                height: 5vw;
+            }
+            .subject-item p {
+                margin-bottom: 4vw;
+            }
+        }
+        @media (max-width: 480px) {
+            .container {
+                padding: 5vw;
+            }
+            .input-section {
+                gap: 1.5vw;
+            }
+            input[type="text"] {
+                width: 50vw;
+                font-size: 4.5vw;
+                padding: 2vw;
+            }
+            button {
+                font-size: 4.5vw;
+                padding: 2vw 4vw;
+            }
+            .exam-type-row {
+                gap: 2vw;
+            }
+            .exam-type-item {
+                width: 30vw;
+            }
+            .small-progress-circle {
+                width: 15vw;
+                height: 15vw;
+            }
+            .small-progress-circle span {
+                font-size: 3vw;
+            }
+            .exam-type-item p {
+                font-size: 3vw;
+            }
+            .subject-item p {
+                margin-bottom: 3.5vw;
+            }
+        }
+        @media (max-width: 320px) {
+            input[type="text"] {
+                width: 48vw;
+                font-size: 4vw;
+            }
+            button {
+                font-size: 4vw;
+                padding: 2vw 3.5vw;
+            }
+            .exam-type-item {
+                width: 32vw;
+            }
+            .small-progress-circle {
+                width: 14vw;
+                height: 14vw;
+            }
+            .small-progress-circle span {
+                font-size: 2.8vw;
+            }
+            .exam-type-item p {
+                font-size: 2.8vw;
+            }
+            .modal-content::-webkit-scrollbar {
+                width: 1.5vw;
+            }
+            .subject-item p {
+                margin-bottom: 3vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="mainHeading">প্রোগ্রেস কার্ড</h1>
+        <div class="input-section">
+            <input type="text" id="rollInput" placeholder="রোল নম্বর লিখুন">
+            <button onclick="showPerformance()">সাবমিট</button>
+        </div>
+        <div id="performance" style="display: none;">
+            <h3>ওভার অল পারফরম্যান্স</h3>
+            <div class="progress-circle" id="overallProgress">
+                <svg viewBox="0 0 100 100">
+                    <circle class="bg" cx="50" cy="50" r="45" />
+                    <circle class="progress" id="progressRing" cx="50" cy="50" r="45" />
+                </svg>
+                <span id="percentage">0%</span>
+            </div>
+            <div id="subjects">
+                <h3>বিষয়ভিত্তিক পারফরম্যান্স</h3>
+            </div>
+            <h3>পরীক্ষার ধরণ অনুযায়ী পারফরম্যান্স</h3>
+            <div class="exam-type-container">
+                <div class="exam-type-row">
+                    <div class="exam-type-item">
+                        <p>ডেইলি</p>
+                        <div class="small-progress-circle">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="bg" cx="50" cy="50" r="45" />
+                                <circle class="progress" id="dailyProgress" cx="50" cy="50" r="45" />
+                            </svg>
+                            <span id="dailyPercentage">0%</span>
+                        </div>
+                    </div>
+                    <div class="exam-type-item">
+                        <p>উইকলি</p>
+                        <div class="small-progress-circle">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="bg" cx="50" cy="50" r="45" />
+                                <circle class="progress" id="weeklyProgress" cx="50" cy="50" r="45" />
+                            </svg>
+                            <span id="weeklyPercentage">0%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="exam-type-row">
+                    <div class="exam-type-item">
+                        <p>পেপার ফাইনাল</p>
+                        <div class="small-progress-circle">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="bg" cx="50" cy="50" r="45" />
+                                <circle class="progress" id="paperFinalProgress" cx="50" cy="50" r="45" />
+                            </svg>
+                            <span id="paperFinalPercentage">0%</span>
+                        </div>
+                    </div>
+                    <div class="exam-type-item">
+                        <p>সাবজেক্ট ফাইনাল</p>
+                        <div class="small-progress-circle">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="bg" cx="50" cy="50" r="45" />
+                                <circle class="progress" id="subjectFinalProgress" cx="50" cy="50" r="45" />
+                            </svg>
+                            <span id="subjectFinalPercentage">0%</span>
+                        </div>
+                    </div>
+                    <div class="exam-type-item">
+                        <p>টেস্ট পেপার</p>
+                        <div class="small-progress-circle">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="bg" cx="50" cy="50" r="45" />
+                                <circle class="progress" id="testPaperProgress" cx="50" cy="50" r="45" />
+                            </svg>
+                            <span id="testPaperPercentage">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h3>এটেন্ডেন্স</h3>
+                <div class="progress-bar">
+                    <div class="progress-bar-fill" id="attendanceBar"></div>
+                </div>
+                <p id="attendanceText">0/0 এটেন্ডেন্স</p>
+            </div>
+            <div class="chart-button">
+                <button onclick="openModal()"> এক্স্যাম হিস্টোরি</button>
+            </div>
+            <div class="advisory-section">
+                <h3>শোনো...</h3>
+                <div class="advisory" id="advisory"></div>
+            </div>
+        </div>
+        <div id="examModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">×</span>
+                <div class="exam-list" id="examList"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const rollToName = {
+                "123456": "আলী আকবর",
+                "123682": "রহিম খান",
+                "672567": "সুমাইয়া রহমান"
+            };
+            const examData = [
+                { date: "23.4.2025", type: "Daily", subject: "বাংলা", totalMarks: 50, students: { "123456": 35, "123682": 32, "672567": 46 } },
+                { date: "24.4.2025", type: "Daily", subject: "ইংরেজি", totalMarks: 50, students: { "123456": 15, "123682": 12, "672567": 26 } },
+              
+            ];
+            function updateProgressCircle(circleElement, percentageElement, percentage, radius) {
+                const circumference = 2 * Math.PI * radius;
+                circleElement.style.strokeDasharray = circumference;
+                circleElement.style.strokeDashoffset = circumference - (percentage / 100) * circumference;
+                percentageElement.textContent = `${percentage}%`;
+            }
+            window.showPerformance = function () {
+                const roll = document.getElementById('rollInput').value;
+                if (!roll) {
+                    alert('রোল নম্বর লেখো');
+                    return;
+                }
+                const displayName = rollToName[roll] || "ছাত্র";
+                const mainHeading = document.getElementById('mainHeading');
+                if (mainHeading) {
+                    mainHeading.textContent = `${displayName}- এর রিপোর্ট কার্ড`;
+                }
+                let obtainedMarks = 0;
+                let examsAttended = 0;
+                let totalPlatformMarks = 0;
+                const subjects = {};
+                const examTypes = {
+                    Daily: { obtained: 0, total: 0 },
+                    Weekly: { obtained: 0, total: 0 },
+                    "Paper Final": { obtained: 0, total: 0 },
+                    "Subject Final": { obtained: 0, total: 0 },
+                    "Test Paper": { obtained: 0, total: 0 }
+                };
+                examData.forEach(exam => {
+                    if (exam.students[roll] !== undefined) {
+                        examsAttended++;
+                        obtainedMarks += exam.students[roll];
+                        totalPlatformMarks += exam.totalMarks;
+                        examTypes[exam.type].obtained += exam.students[roll];
+                        examTypes[exam.type].total += exam.totalMarks;
+                        if (["Daily", "Paper Final"].includes(exam.type)) {
+                            if (!subjects[exam.subject]) {
+                                subjects[exam.subject] = { obtained: 0, total: 0 };
+                            }
+                            subjects[exam.subject].obtained += exam.students[roll];
+                            subjects[exam.subject].total += exam.totalMarks;
+                        }
+                    }
+                });
+                const overallPercentage = totalPlatformMarks ? ((obtainedMarks / totalPlatformMarks) * 100).toFixed(2) : 0;
+                const progressRing = document.getElementById('progressRing');
+                const percentageElement = document.getElementById('percentage');
+                updateProgressCircle(progressRing, percentageElement, overallPercentage, 45);
+                const examTypeIds = {
+                    Daily: { progress: 'dailyProgress', percentage: 'dailyPercentage' },
+                    Weekly: { progress: 'weeklyProgress', percentage: 'weeklyPercentage' },
+                    'Paper Final': { progress: 'paperFinalProgress', percentage: 'paperFinalPercentage' },
+                    'Subject Final': { progress: 'subjectFinalProgress', percentage: 'subjectFinalPercentage' },
+                    'Test Paper': { progress: 'testPaperProgress', percentage: 'testPaperPercentage' }
+                };
+                for (const [type, data] of Object.entries(examTypes)) {
+                    const typePercentage = data.total ? ((data.obtained / data.total) * 100).toFixed(2) : 0;
+                    const progressElement = document.getElementById(examTypeIds[type].progress);
+                    const percentageElement = document.getElementById(examTypeIds[type].percentage);
+                    if (progressElement && percentageElement) {
+                        updateProgressCircle(progressElement, percentageElement, typePercentage, 45);
+                    }
+                }
+                const subjectsDiv = document.getElementById('subjects');
+                if (subjectsDiv) {
+                    subjectsDiv.innerHTML = '<h3>বিষয়ভিত্তিক পারফরম্যান্স</h3>';
+                    for (const [subject, data] of Object.entries(subjects)) {
+                        const subjectPercentage = data.total ? ((data.obtained / data.total) * 100).toFixed(2) : 0;
+                        subjectsDiv.innerHTML += `
+                            <div class="subject-item">
+                                <h4>${subject}</h4>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: ${subjectPercentage}%"></div>
+                                </div>
+                                <p>${data.obtained}/${data.total} (${subjectPercentage}%)</p>
+                            </div>
+                        `;
+                    }
+                }
+                const totalExams = examData.length;
+                const attendancePercentage = totalExams ? ((examsAttended / totalExams) * 100).toFixed(2) : 0;
+                const attendanceBar = document.getElementById('attendanceBar');
+                const attendanceText = document.getElementById('attendanceText');
+                if (attendanceBar && attendanceText) {
+                    attendanceBar.style.width = `${attendancePercentage}%`;
+                    attendanceText.textContent = `${examsAttended}/${totalExams} এটেন্ডেন্স`;
+                }
+                const advisory = document.getElementById('advisory');
+                if (advisory) {
+                    if (overallPercentage >= 81) {
+                        advisory.textContent = "তোমার এভারেজ ৮০ এর ওপরে! তারমানে তুমি মেডিকেল এডমিশনের জন্য একজন হেভি পটেনশিয়াল ক্যান্ডিডেট! এই ধারা অব্যাহত রাখা চাই! আল্লাহ তোমার মনোষ্কামনা পূর্ণ করুন - আমিন! ";
+                    } else if (overallPercentage >= 71) {
+                        advisory.textContent = "যথেষ্ট ভালো নাম্বার পাচ্ছো! তবে নিজের ল্যাকিংসের জায়গাগুলোতে বেশী ফোকাস দিতে হবে৷ বেস্ট অব লাক! ";
+                    } else if (overallPercentage >= 61) {
+                        advisory.textContent = " বেশী বেশী করে পড়াগুলো রিভিশন দাও। ভুল করা প্রশ্নগুলো বার-বার পড়ো। আর হ্যাঁ, মোটেও হতাশ হবে না। তুমি ঠিক ট্র‍্যাকে আছো! ";
+                    } else if (overallPercentage >= 51) {
+                        advisory.textContent = " নিয়মিত পড়াশোনা করার মাধ্যমে নিজেকে এগিয়ে নিয়ে যাও! হতাশ হবে না৷ এক্স্যাম খারাপ হলে ভেঙে পড়বে না। জাস্ট ক্যারি অন!";
+                    } else {
+                        advisory.textContent = " তোমার পড়াশোনায় স্পেসিফিকলি কোনদিকটায় সমস্যা হচ্ছে? আমাদেরকে জানাতে পারো! আমরা তোমাকে সর্বাত্মক সাহায্য করবো, ইনশাআল্লাহ! ";
+                    }
+                }
+                updateExamList(roll);
+                const performanceDiv = document.getElementById('performance');
+                if (performanceDiv) {
+                    performanceDiv.style.display = 'block';
+                }
+            };
+            window.openModal = function () {
+                const modal = document.getElementById('examModal');
+                if (modal) {
+                    modal.style.display = 'block';
+                    modal.classList.add('show');
+                }
+            };
+            window.closeModal = function () {
+                const modal = document.getElementById('examModal');
+                if (modal) {
+                    modal.classList.remove('show');
+                    setTimeout(() => {
+                        modal.style.display = 'none';
+                    }, 300);
+                }
+            };
+            function updateExamList(roll) {
+                const examList = document.getElementById('examList');
+                if (!examList) return;
+                const examTypes = [
+                    { type: 'Daily', label: 'দৈনিক' },
+                    { type: 'Weekly', label: 'সাপ্তাহিক' },
+                    { type: 'Paper Final', label: 'পেপার ফাইনাল' },
+                    { type: 'Subject Final', label: 'বিষয় ফাইনাল' },
+                    { type: 'Test Paper', label: 'টেস্ট পেপার' }
+                ];
+                examList.innerHTML = '';
+                examTypes.forEach(({ type, label }) => {
+                    const exams = examData.filter(exam => exam.type === type && exam.students[roll] !== undefined);
+                    if (exams.length > 0) {
+                        examList.innerHTML += `<h4>${label}</h4>`;
+                        exams.forEach(exam => {
+                            const marks = exam.students[roll] !== undefined ? exam.students[roll] : 0;
+                            let displayText = '';
+                            if (type === 'Daily' || type === 'Paper Final') {
+                                displayText = `${exam.date} - ${exam.subject} - ${marks}/${exam.totalMarks}`;
+                            } else if (type === 'Weekly') {
+                                displayText = `${exam.date} - ${exam.weeklyNumber} - ${marks}/${exam.totalMarks}`;
+                            } else if (type === 'Subject Final') {
+                                displayText = `${exam.date} - ${exam.subjectNumber} - ${marks}/${exam.totalMarks}`;
+                            } else if (type === 'Test Paper') {
+                                displayText = `${exam.date} - ${exam.testNumber} - ${marks}/${exam.totalMarks}`;
+                            }
+                            examList.innerHTML += `<p>${displayText}</p>`;
+                        });
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+  </html>
